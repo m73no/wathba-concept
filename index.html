@@ -48,7 +48,16 @@ details[open] .plus{transform:rotate(45deg)}
 .nav a{text-decoration:none;color:#B5C0CF}
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .cmp .row{padding:16px 0;font-size:18px}
-@media(max-width:700px){.track{display:none}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cmp{grid-template-columns:minmax(0,1fr)}.nav{display:none!important}}
+@media(max-width:700px){.track{display:none}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cmp{gap:10px!important}.cmp>div{padding:18px 16px!important}.cmp .row{font-size:15px;padding:12px 0}.nav{display:none!important}}
+@media(max-width:700px){
+.labels{grid-template-columns:minmax(0,1fr) minmax(0,.45fr) minmax(0,1fr)!important;margin-top:10px!important}
+.labels .chip{height:26px;padding:0 9px;font-size:12px}
+.dpad{padding:20px!important}.apad{padding:24px!important}
+#scen .tab{padding:0 12px;font-size:14px}
+section [style*="padding-block:96px"],section[style*="padding-block:96px"]{padding-block:64px!important}
+#join{padding-block:48px 64px!important}
+#partners{padding-block:40px!important;gap:20px 40px!important}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -93,7 +102,7 @@ details[open] .plus{transform:rotate(45deg)}
 <circle r="5" fill="#FFB48C"><animateMotion dur="2.8s" begin="-1.87s" repeatCount="indefinite"><mpath href="#bridge"/></animateMotion></circle>
 <image href="wathba-logo-light.png" x="535" y="44" width="130" height="60"/>
 </svg>
-<div style="display:grid;grid-template-columns:minmax(0,3.05fr) minmax(0,3.9fr) minmax(0,3.05fr);margin-top:-40px;position:relative">
+<div class="labels" style="display:grid;grid-template-columns:minmax(0,3.05fr) minmax(0,3.9fr) minmax(0,3.05fr);margin-top:-40px;position:relative">
 <div style="text-align:center"><div class="h" style="font-size:clamp(18px,2.2vw,26px)">منتجك</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px"><span class="chip">موقع</span><span class="chip">منصة</span><span class="chip">تطبيق</span></div></div>
 <div></div>
 <div style="text-align:center"><div class="h" style="font-size:clamp(18px,2.2vw,26px)">الخدمات</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px"><span class="chip g">مدفوعات</span><span class="chip g">رسائل التحقق</span></div></div>
@@ -132,12 +141,12 @@ details[open] .plus{transform:rotate(45deg)}
 <div class="panel" style="margin-top:32px;overflow:hidden">
 <div role="tablist" id="scen" style="display:flex;flex-wrap:wrap;gap:8px;padding:16px;border-bottom:1px solid #20324F"></div>
 <div style="display:flex;flex-wrap:wrap">
-<div style="flex:3 1 460px;padding:32px;border-inline-end:1px solid #20324F">
+<div class="dpad" style="flex:3 1 460px;padding:32px;border-inline-end:1px solid #20324F">
 <div style="display:flex"><div id="prompt" style="background:#F26A2E;color:#1A0B03;border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:16px;font-weight:500;max-width:90%"></div></div>
 <div style="margin-top:24px;min-height:232px"><div id="steps"></div>
 <div id="done" hidden style="margin-top:16px;padding:12px 16px;border-radius:8px;background:#0F2E25;color:#6FE0AE;font-weight:500">اكتمل الربط آلياً: خدماتك مفعّلة، ومنتجك جاهز للعمل.</div></div>
 </div>
-<div style="flex:2 1 300px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<div class="dpad" style="flex:2 1 300px;padding:32px;display:flex;flex-direction:column;gap:12px">
 <div id="services" style="display:flex;flex-direction:column;gap:12px"></div>
 <div style="margin-top:auto;padding-top:12px;font-size:14px;color:#94A2B6">تُدفع تكلفة الخدمات من محفظتك في وثبة حسب استخدامك.</div>
 </div>
@@ -169,7 +178,7 @@ details[open] .plus{transform:rotate(45deg)}
 <section class="wrap" style="padding-block:96px">
 <h2 class="h">كيف تخدمك وثبة</h2>
 <div role="tablist" id="aud" class="panel" style="margin-top:24px;display:inline-flex;border-radius:12px;padding:4px;gap:4px"></div>
-<div class="panel" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:40px">
+<div class="panel apad" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:40px">
 <div style="flex:3 1 420px">
 <p id="audLead" class="h" style="margin:0;font-size:24px;line-height:1.55;font-weight:500"></p>
 <ul id="audPoints" style="list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:12px"></ul>

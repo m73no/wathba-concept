@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مقترح تصميم لصفحة وثبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1626;color:#E8EDF4;font:17px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+a{color:#E8EDF4}a:hover{color:#FF8A52}
+input,button{font-family:inherit}
+input:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #FF8A52;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:24px}
+.h{font-family:'Readex Pro',sans-serif;font-weight:700}
+h2.h{margin:0;font-size:32px;line-height:1.3}
+.btn{background:#F26A2E;color:#1A0B03;border:0;border-radius:8px;font-weight:700;font-size:16px;height:48px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.btn:hover{color:#1A0B03;background:#FF7F47}
+.pill{height:40px;padding:0 16px;border-radius:999px;font-size:14px;cursor:pointer;border:1px solid #2C4163;background:transparent;color:#C9D2DE}
+.pill[aria-pressed=true],.tab[aria-selected=true]{background:#E8EDF4;color:#0B1626;border-color:#E8EDF4}
+.tab{height:44px;padding:0 20px;border-radius:8px;border:1px solid #2C4163;font-size:15px;font-weight:500;cursor:pointer;background:transparent;color:#C9D2DE}
+.panel{background:#12213A;border:1px solid #20324F;border-radius:16px}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;font-size:clamp(12px,1.2vw,14px);border:1px solid #2C4163;background:#12213A;color:#C9D2DE}
+.chip.g{border-color:#1E5A45;background:#0F2E25;color:#9BEBC5}
+.term{position:relative;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:help;border-bottom:2px dashed #F26A2E}
+.tip{display:none;position:absolute;top:calc(100% + 14px);right:0;width:min(320px,80vw);background:#F5F7FA;color:#0B1626;font:400 15px/1.65 'IBM Plex Sans Arabic',sans-serif;padding:14px 16px;border-radius:12px;z-index:5;text-align:right}
+.term:hover .tip,.term:focus .tip{display:block}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+.toggle{flex:none;width:48px;height:28px;border-radius:999px;background:#2C4163;position:relative;transition:background .35s}
+.toggle::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .35s}
+.svc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;height:56px;border-radius:12px;background:#0B1626;border:1px solid #20324F;font-size:16px;font-weight:500;transition:background .35s,border-color .35s}
+.svc.on{background:#0F2E25;border-color:#1E5A45}.svc.on .toggle{background:#2FB57A}.svc.on .toggle::after{inset-inline-start:24px}
+.step{display:flex;align-items:flex-start;gap:12px;padding:8px 0;font-size:16px;color:#8593A8}
+.step.done{color:#E8EDF4}.step.active{color:#FF8A52}
+.mk{flex:none;width:20px;height:27px;display:flex;align-items:center;justify-content:center}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid #5D6B80}
+.step.active .dot{border:0;background:#F26A2E;animation:blink 1s ease-in-out infinite}
+.ptag{font-size:13px;font-weight:500;color:#FF8A52;border:1px solid #4A3022;border-radius:6px;padding:1px 8px;margin-inline-start:8px}
+@keyframes flow{to{stroke-dashoffset:-40}}.arc{animation:flow 1.4s linear infinite}
+@keyframes orbit{to{stroke-dashoffset:-160}}.orbit{animation:orbit 6s linear infinite}
+@keyframes travel{0%{right:calc(12.5% - 7px);opacity:1}75%{right:calc(87.5% - 7px);opacity:1}80%,100%{right:calc(87.5% - 7px);opacity:0}}.traveler{animation:travel 4s linear infinite}
+@keyframes glow{0%,20%{border-color:#F26A2E;box-shadow:0 0 0 8px rgba(242,106,46,.18)}35%,100%{border-color:#2C4163;box-shadow:none}}.node{animation:glow 4s linear infinite}
+@keyframes blink{50%{opacity:.35}}.live{animation:blink 1.1s ease-in-out infinite}
+.nav a{text-decoration:none;color:#B5C0CF}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cmp .row{padding:16px 0;font-size:18px}
+@media(max-width:700px){.track{display:none}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cmp{grid-template-columns:minmax(0,1fr)}.nav{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap" style="padding-block:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<img src="wathba-logo-light.png" alt="وثبة" style="height:40px;width:auto">
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:32px;font-size:15px"><a href="#how">كيف تعمل</a><a href="#partners">الشركاء</a><a href="https://wathba.sa/ar/">المجتمع</a><a href="https://wathba.sa/ar/">النشرة البريدية</a></nav>
+<a href="#join" class="btn" style="height:44px;padding:0 20px;font-size:15px">انضم لقائمة الانتظار</a>
+</header>
+
+<section class="wrap" style="padding-top:72px;text-align:center">
+<div style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:#FF8A52;border:1px solid #3A2A22;border-radius:999px;padding:4px 14px"><span class="live" style="width:8px;height:8px;background:#F26A2E;transform:skewX(-20deg)"></span>الإطلاق قريباً</div>
+<h1 class="h" style="margin:24px auto 0;font-size:clamp(30px,3.9vw,48px);line-height:1.35;max-width:760px"><button type="button" class="term" aria-describedby="tip1">وكيلك<span class="tip" role="tooltip" id="tip1">وكلاء الذكاء الاصطناعي أدوات تبني بها منتجك بالمحادثة، مثل Claude أو ChatGPT أو Cursor.</span></button> يبني المنتج،<br>ووثبة توصّله بالخدمات.</h1>
+</section>
+
+<section class="wrap" aria-label="منتجك يتصل بالخدمات عبر جسر وثبة فوق الفجوة" style="padding-top:24px">
+<svg viewBox="0 0 1200 430" aria-hidden="true" style="display:block;width:100%;height:auto;overflow:visible">
+<defs>
+<radialGradient id="void" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000"/><stop offset="55%" stop-color="#03070D"/><stop offset="78%" stop-color="#0B1626" stop-opacity="0.9"/><stop offset="100%" stop-color="#0B1626" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="55%" stop-color="#F26A2E" stop-opacity="0"/><stop offset="72%" stop-color="#F26A2E" stop-opacity="0.32"/><stop offset="100%" stop-color="#F26A2E" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="600" cy="330" rx="330" ry="130" fill="url(#halo)"/>
+<ellipse cx="600" cy="330" rx="240" ry="96" fill="url(#void)"/>
+<ellipse cx="600" cy="330" rx="250" ry="46" fill="none" stroke="#F26A2E" stroke-opacity="0.18" stroke-width="18"/>
+<ellipse class="orbit" cx="600" cy="330" rx="250" ry="46" fill="none" stroke="#FF8A52" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="2 14"/>
+<ellipse cx="600" cy="330" rx="200" ry="34" fill="none" stroke="#FFB48C" stroke-opacity="0.35" stroke-width="1.5"/>
+<ellipse cx="600" cy="334" rx="120" ry="40" fill="#000"/>
+<path id="prodLine" d="M 1196 330 L 830 330" stroke="#E8EDF4" stroke-opacity="0.12" stroke-width="14" stroke-linecap="round"/>
+<path id="servLine" d="M 370 330 L 4 330" stroke="#E8EDF4" stroke-opacity="0.12" stroke-width="14" stroke-linecap="round"/>
+<path class="arc" d="M 1196 330 L 830 330" stroke="#E8EDF4" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 20"/>
+<path class="arc" d="M 370 330 L 4 330" stroke="#E8EDF4" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 20"/>
+<circle r="6" fill="#fff"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#prodLine"/></animateMotion></circle>
+<circle r="4" fill="#fff" fill-opacity="0.7"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#prodLine"/></animateMotion></circle>
+<circle r="6" fill="#4AD99A"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#servLine"/></animateMotion></circle>
+<circle r="4" fill="#4AD99A" fill-opacity="0.7"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#servLine"/></animateMotion></circle>
+<circle cx="830" cy="330" r="11" fill="#0B1626" stroke="#E8EDF4" stroke-width="3"/><circle cx="370" cy="330" r="11" fill="#0B1626" stroke="#4AD99A" stroke-width="3"/>
+<path id="bridge" d="M 830 330 C 760 40, 440 40, 370 330" fill="none" stroke="#F26A2E" stroke-opacity="0.25" stroke-width="10" stroke-linecap="round"/>
+<path class="arc" d="M 830 330 C 760 40, 440 40, 370 330" fill="none" stroke="#FF8A52" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 20"/>
+<circle r="7" fill="#fff"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#bridge"/></animateMotion></circle>
+<circle r="5" fill="#FFB48C"><animateMotion dur="2.8s" begin="-0.93s" repeatCount="indefinite"><mpath href="#bridge"/></animateMotion></circle>
+<circle r="5" fill="#FFB48C"><animateMotion dur="2.8s" begin="-1.87s" repeatCount="indefinite"><mpath href="#bridge"/></animateMotion></circle>
+<image href="wathba-logo-light.png" x="535" y="44" width="130" height="60"/>
+</svg>
+<div style="display:grid;grid-template-columns:minmax(0,3.05fr) minmax(0,3.9fr) minmax(0,3.05fr);margin-top:-40px;position:relative">
+<div style="text-align:center"><div class="h" style="font-size:clamp(18px,2.2vw,26px)">منتجك</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px"><span class="chip">موقع</span><span class="chip">منصة</span><span class="chip">تطبيق</span></div></div>
+<div></div>
+<div style="text-align:center"><div class="h" style="font-size:clamp(18px,2.2vw,26px)">الخدمات</div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px"><span class="chip g">مدفوعات</span><span class="chip g">رسائل التحقق</span></div></div>
+</div>
+</section>
+
+<section id="join" class="wrap" style="padding-block:72px 96px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<p style="flex:1 1 440px;margin:0;font-size:19px;line-height:1.9;color:#C9D2DE">منتجك يبنيه الذكاء الاصطناعي، لكن عند ربطه بأي خدمة تواجهك فجوة: لكل خدمة مزوّدها وإجراءاتها. وثبة تعبر بك هذه الفجوة إلى وسائل الدفع ورسائل التحقق وخدمات محلية أخرى. وثّق حسابك مرة واحدة، واطلب من وكيلك الخدمة، فيفعّلها عبر وثبة ويربطها بمنتجك، وتدفع لكل الخدمات من محفظة واحدة.</p>
+<div style="flex:1 1 400px">
+<form class="wl panel" novalidate style="padding:24px">
+<label for="em1" style="font-size:14px;font-weight:500;color:#B5C0CF">بريدك الإلكتروني</label>
+<input id="em1" type="email" dir="ltr" placeholder="name@example.com" style="display:block;width:100%;margin-top:8px;font-size:16px;padding:0 14px;height:48px;border-radius:8px;border:1px solid #2C4163;background:#0B1626;color:#E8EDF4;text-align:right">
+<div class="err" role="alert" hidden style="font-size:14px;color:#FFA394;margin-top:8px">أدخل بريداً إلكترونياً صحيحاً، مثل name@example.com</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px"><span style="font-size:14px;font-weight:500;color:#B5C0CF;margin-inline-end:4px">أنا:</span>
+<button type="button" class="pill role" aria-pressed="false">مطوّر</button><button type="button" class="pill role" aria-pressed="false">أبني بدون برمجة</button><button type="button" class="pill role" aria-pressed="false">مزوّد خدمة</button></div>
+<button type="submit" class="btn" style="margin-top:20px;width:100%">انضم لقائمة الانتظار</button>
+<div style="font-size:14px;color:#94A2B6;margin-top:12px;text-align:center">سنخبرك فور إطلاق المنصة.</div>
+</form>
+<div class="ok" role="status" hidden style="background:#0F2E25;border:1px solid #1E5A45;border-radius:16px;padding:24px;font-size:17px"><strong style="color:#6FE0AE">انضممت لقائمة الانتظار.</strong> سنراسلك على <span dir="ltr" class="okmail"></span> فور الإطلاق.</div>
+</div>
+</section>
+
+<section style="background:#08111E">
+<div class="wrap" style="padding-block:96px">
+<h2 class="h">أين الفجوة؟</h2>
+<div class="cmp" style="margin-top:32px">
+<div style="border:1px solid #1C2B44;border-radius:16px;padding:32px"><div style="font-size:15px;font-weight:700;color:#7F8DA2">بدون وثبة</div><div id="without"></div></div>
+<div class="panel" style="border-color:#F26A2E;padding:32px"><div style="font-size:15px;font-weight:700;color:#FF8A52">مع وثبة</div><div id="withW"></div></div>
+</div>
+</div>
+</section>
+
+<section id="demo" class="wrap" style="padding-block:96px">
+<h2 class="h">كيف نعبر الفجوة؟</h2>
+<p style="margin:12px 0 0;font-size:17px;color:#B5C0CF">اختر نوع منتجك، وشاهد كيف يفعّل وكيلك خدماته عبر وثبة.</p>
+<div class="panel" style="margin-top:32px;overflow:hidden">
+<div role="tablist" id="scen" style="display:flex;flex-wrap:wrap;gap:8px;padding:16px;border-bottom:1px solid #20324F"></div>
+<div style="display:flex;flex-wrap:wrap">
+<div style="flex:3 1 460px;padding:32px;border-inline-end:1px solid #20324F">
+<div style="display:flex"><div id="prompt" style="background:#F26A2E;color:#1A0B03;border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:16px;font-weight:500;max-width:90%"></div></div>
+<div style="margin-top:24px;min-height:232px"><div id="steps"></div>
+<div id="done" hidden style="margin-top:16px;padding:12px 16px;border-radius:8px;background:#0F2E25;color:#6FE0AE;font-weight:500">اكتمل الربط آلياً: خدماتك مفعّلة، ومنتجك جاهز للعمل.</div></div>
+</div>
+<div style="flex:2 1 300px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<div id="services" style="display:flex;flex-direction:column;gap:12px"></div>
+<div style="margin-top:auto;padding-top:12px;font-size:14px;color:#94A2B6">تُدفع تكلفة الخدمات من محفظتك في وثبة حسب استخدامك.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="how" style="background:#08111E">
+<div class="wrap" style="padding-block:96px">
+<h2 class="h">أربع خطوات، مرة واحدة</h2>
+<div style="margin-top:56px;position:relative">
+<div class="track" aria-hidden="true" style="position:absolute;top:44px;right:12.5%;left:12.5%;height:2px;background:repeating-linear-gradient(to left,#F26A2E 0 6px,transparent 6px 14px);opacity:.55"></div>
+<div class="track traveler" aria-hidden="true" style="position:absolute;top:38px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(242,106,46,.25)"></div>
+<ol id="how4" class="steps4" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative"></ol>
+</div>
+</div>
+</section>
+
+<section id="partners" class="wrap" style="padding-block:64px;display:flex;flex-wrap:wrap;align-items:center;gap:24px 64px">
+<h2 class="h" style="margin:0;font-size:20px;color:#94A2B6;flex:none">الشركاء</h2>
+<div style="flex:1 1 560px;display:flex;flex-wrap:wrap;align-items:center;gap:24px 64px">
+<img src="moyasar-light.png" alt="ميسّر" style="height:28px;width:auto">
+<img src="t2-light.png" alt="T2" style="height:52px;width:auto">
+<div style="font-size:15px;color:#94A2B6;border:1px dashed #2C4163;border-radius:8px;padding:8px 16px">المزيد قريباً</div>
+</div>
+</section>
+<div class="wrap"><div style="border-top:1px solid #1C2B44"></div></div>
+
+<section class="wrap" style="padding-block:96px">
+<h2 class="h">كيف تخدمك وثبة</h2>
+<div role="tablist" id="aud" class="panel" style="margin-top:24px;display:inline-flex;border-radius:12px;padding:4px;gap:4px"></div>
+<div class="panel" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;padding:40px">
+<div style="flex:3 1 420px">
+<p id="audLead" class="h" style="margin:0;font-size:24px;line-height:1.55;font-weight:500"></p>
+<ul id="audPoints" style="list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:12px"></ul>
+</div>
+<div style="flex:1 1 240px;display:flex"><a id="audCta" class="btn" href="#join"></a></div>
+</div>
+</section>
+
+<section style="max-width:800px;margin:0 auto;padding:0 24px 96px">
+<h2 class="h" style="margin-bottom:16px">أسئلة شائعة</h2>
+<div id="faq"></div>
+</section>
+
+<section style="background:#F26A2E;color:#1A0B03">
+<div class="wrap" style="padding-block:72px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 420px">
+<div class="h" style="font-size:40px;line-height:1.3">الإطلاق قريباً</div>
+<div style="font-size:18px;margin-top:8px">اربط وكيل الذكاء الاصطناعي بخدمات الأعمال في السعودية</div>
+</div>
+<div style="flex:1 1 400px">
+<form class="wl" novalidate style="display:flex;flex-wrap:wrap;gap:8px">
+<label for="em2" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">بريدك الإلكتروني</label>
+<input id="em2" type="email" dir="ltr" placeholder="name@example.com" style="flex:1 1 220px;font-size:16px;padding:0 14px;height:48px;border-radius:8px;border:0;background:#fff;color:#0B1626;text-align:right">
+<button type="submit" class="btn" style="background:#0B1626;color:#fff">انضم لقائمة الانتظار</button>
+<div class="err" role="alert" hidden style="flex-basis:100%;font-size:14px;font-weight:500">أدخل بريداً إلكترونياً صحيحاً، مثل name@example.com</div>
+</form>
+<div class="ok" role="status" hidden style="font-size:17px"><strong>انضممت لقائمة الانتظار.</strong> سنراسلك على <span dir="ltr" class="okmail"></span> فور الإطلاق.</div>
+</div>
+</div>
+</section>
+
+<footer class="wrap" style="padding-block:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;font-size:14px;color:#94A2B6">
+<div style="display:flex;align-items:center;gap:16px"><img src="wathba-logo-light.png" alt="وثبة" style="height:28px;width:auto"><span>شركة وثبة الابتكار</span></div>
+<nav style="display:flex;flex-wrap:wrap;gap:24px"><a href="https://wathba.sa/ar/" style="color:#B5C0CF">المجتمع</a><a href="https://wathba.sa/ar/" style="color:#B5C0CF">النشرة البريدية</a><a href="https://wathba.sa/ar/" style="color:#B5C0CF">الأخبار</a><a href="https://careers.wathba.sa/" style="color:#B5C0CF">الوظائف</a><a href="https://wathba.sa/ar/" style="color:#B5C0CF">سياسة الخصوصية</a></nav>
+<div style="display:flex;gap:16px"><a href="https://www.linkedin.com/company/wathba-sa/" style="color:#B5C0CF">LinkedIn</a><span>X</span><span>YouTube</span></div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4AD99A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>';
+
+/* waitlist forms */
+let email='';
+$$('.role').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')==='true';$$('.role').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on?'false':'true');}));
+$$('form.wl').forEach(f=>{const inp=$('input',f),err=$('.err',f);
+  inp.addEventListener('input',()=>{err.hidden=true;});
+  f.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){err.hidden=false;inp.focus();return;}
+    email=v;$$('form.wl').forEach(x=>x.hidden=true);$$('.ok').forEach(x=>x.hidden=false);$$('.okmail').forEach(x=>x.textContent=v);});});
+
+/* comparison */
+$('#without').innerHTML=['لكل خدمة مزوّد','لكل مزوّد إجراءات','ربط يدوي بمنتجك','فواتير متفرقة'].map(t=>`<div class="row" style="border-bottom:1px solid #1C2B44;color:#7F8DA2">${t}</div>`).join('');
+$('#withW').innerHTML=['حساب واحد','توثيق مرة واحدة','وكيلك يربط آلياً','محفظة واحدة'].map(t=>`<div class="row" style="border-bottom:1px solid #22355A;font-weight:500">${t}</div>`).join('');
+
+/* demo */
+const D=[
+ {label:'متجر إلكتروني',prompt:'أريد أن يقبل متجري المدفوعات، ويرسل رمز تحقق للعملاء عند تسجيل الدخول.',steps:[['فهمت طلبك: قبول المدفوعات، ورموز التحقق.',''],['حسابك في وثبة موثّق، فلا حاجة لتوثيق جديد.',''],['فعّلت قبول المدفوعات','ميسّر','pay'],['فعّلت رسائل التحقق','T2','otp'],['ربطت الخدمتين بمتجرك، واختبرت عملهما.','']]},
+ {label:'عيادة',prompt:'أريد أن يحجز المرضى مواعيدهم ويدفعوا، ويصلهم تأكيد الحجز على واتساب.',steps:[['فهمت طلبك: الدفع عند الحجز، وتأكيد على واتساب.',''],['حسابك في وثبة موثّق، فلا حاجة لتوثيق جديد.',''],['فعّلت قبول المدفوعات','ميسّر','pay'],['فعّلت واتساب للأعمال','T2','wa'],['ربطت التأكيدات بنظام الحجز، واختبرت إرسال رسالة.','']]},
+ {label:'تطبيق جوال',prompt:'أريد أن يسجّل المستخدمون دخولهم إلى تطبيقي برمز تحقق يصل إلى جوالهم.',steps:[['فهمت طلبك: تسجيل الدخول برمز تحقق.',''],['حسابك في وثبة موثّق، فلا حاجة لتوثيق جديد.',''],['فعّلت رسائل التحقق','T2','otp'],['ربطت الخدمة بتطبيقك، واختبرت إرسال رمز.','']]}];
+const SV=[['pay','خدمات الدفع'],['otp','رسائل التحقق'],['wa','واتساب للأعمال'],['gov','الخدمات الحكومية']];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sc=0,step=-1,manual=false,hold=0,timer=null;
+$('#scen').innerHTML=D.map((d,i)=>`<button type="button" role="tab" class="tab" data-i="${i}" aria-selected="false">${d.label}</button>`).join('');
+$('#services').innerHTML=SV.map(([k,l])=>`<div class="svc" data-k="${k}"><span>${l}</span><span class="toggle" role="img" aria-label="غير مفعّلة"></span></div>`).join('');
+function paintScenario(){const d=D[sc];
+  $$('#scen .tab').forEach((b,i)=>b.setAttribute('aria-selected',i===sc?'true':'false'));
+  $('#prompt').textContent=d.prompt;
+  $('#steps').innerHTML=d.steps.map(s=>`<div class="step"><span class="mk"><span class="dot"></span></span><span>${esc(s[0])}${s[1]?`<span class="ptag">${esc(s[1])}</span>`:''}</span></div>`).join('');
+  paintStep();}
+function paintStep(){const d=D[sc],act={};
+  $$('#steps .step').forEach((el,i)=>{const done=step>i,active=step===i;el.className='step'+(done?' done':active?' active':'');
+    $('.mk',el).innerHTML=done?check:'<span class="dot"></span>';if(done&&d.steps[i][2])act[d.steps[i][2]]=true;});
+  $$('#services .svc').forEach(el=>{const on=!!act[el.dataset.k];el.classList.toggle('on',on);$('.toggle',el).setAttribute('aria-label',on?'مفعّلة':'غير مفعّلة');});
+  $('#done').hidden=!(step>=d.steps.length);}
+function start(){clearInterval(timer);step=0;hold=0;paintStep();
+  timer=setInterval(()=>{const n=D[sc].steps.length;
+    if(step<n){step++;paintStep();return;}
+    if(manual)return;if(++hold>=3){hold=0;sc=(sc+1)%D.length;step=0;paintScenario();}},1100);}
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;sc=+b.dataset.i;manual=true;
+  if(reduce){step=99;paintScenario();return;}clearInterval(timer);step=-1;paintScenario();start();});
+paintScenario();
+if(reduce){step=99;paintStep();}
+else if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!timer){start();io.disconnect();}},{threshold:.35});io.observe($('#demo'));}
+else start();
+
+/* steps */
+const H=[['١','وثّق حسابك','M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z M9 12l2 2 4-4','-4s'],['٢','اربط وكيلك','M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1','-3s'],['٣','اطلب الخدمة','M4 5h16v11H9l-5 4z M8 10h8 M8 13h5','-2s'],['٤','تابع من محفظتك','M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z M3 7l12-4v4 M16 14h2','-1s']];
+$('#how4').innerHTML=H.map(([n,t,ic,dl])=>`<li style="text-align:center"><div class="node" style="width:88px;height:88px;margin:0 auto;border-radius:50%;background:#12213A;border:1px solid #2C4163;display:flex;align-items:center;justify-content:center;animation-delay:${dl}"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E8EDF4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${ic}"/></svg></div><div class="h" style="font-size:14px;color:#FF8A52;margin-top:20px">${n}</div><div class="h" style="font-size:20px;margin-top:4px">${t}</div></li>`).join('');
+
+/* audiences */
+const A=[{label:'لمطوّر المنتج',lead:'اربط وكيلك بوثبة مرة واحدة، واتركه يربط منتجك بالخدمات آلياً.',pts:['يعمل مع Claude وChatGPT وCursor وGemini','تسجيل دخول آمن من المتصفح','توثيق واحد ومحفظة واحدة لكل الخدمات'],cta:'انضم لقائمة الانتظار',href:'#join'},
+ {label:'لمزوّد الخدمة',lead:'نسهّل على عملائك الوصول إلى خدماتك عبر وكلاء الذكاء الاصطناعي، بطريقة منظمة ومؤتمتة.',pts:['وصول لجمهور يبني منتجاته بالذكاء الاصطناعي','عملاء جدد يفعّلون خدمتك عبر وكلائهم مباشرة','انضم إلى ميسّر وT2 في شركاء الإطلاق'],cta:'سجّل اهتمامك كمزوّد خدمة',href:'https://forms.wathba.sa/'}];
+$('#aud').innerHTML=A.map((a,i)=>`<button type="button" role="tab" class="tab" data-i="${i}" style="border:0;font-size:16px;padding:0 24px">${a.label}</button>`).join('');
+function paintAud(i){const a=A[i];$$('#aud .tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i?'true':'false'));
+  $('#audLead').textContent=a.lead;$('#audPoints').innerHTML=a.pts.map(p=>`<li style="display:flex;gap:12px;align-items:flex-start;font-size:17px;color:#C9D2DE"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8A52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:5px"><path d="M5 12l5 5L20 7"/></svg>${p}</li>`).join('');
+  const c=$('#audCta');c.textContent=a.cta;c.href=a.href;}
+$('#aud').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)paintAud(+b.dataset.i);});
+paintAud(0);
+
+/* faq */
+const F=[['ما المقصود بالوكلاء؟','وكلاء الذكاء الاصطناعي أدوات تبني بها منتجك بالمحادثة، مثل Claude أو ChatGPT أو Cursor.'],['متى تنطلق المنصة؟','قريباً. وسنخبر المسجلين في قائمة الانتظار أولاً.'],['هل يفعّل وكيلي خدمات دون علمي؟','لا. يتصل وكيلك بحسابك في وثبة بعد أن تسجّل دخولك من المتصفح، وتطّلع على صلاحياته قبل أن توافق. وتفعيل الخدمة للتشغيل الفعلي يتم بتأكيد منك.'],['كيف أدفع مقابل الخدمات؟','من محفظتك في وثبة، وتتابع فيها تكاليف كل خدمة في كل مشاريعك.']];
+$('#faq').innerHTML=F.map(([q,a])=>`<details style="border-bottom:1px solid #1C2B44;padding:16px 0"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:500;min-height:44px">${q}<span class="plus" aria-hidden="true" style="flex:none;font-size:24px;color:#FF8A52;transition:transform .2s">+</span></summary><p style="margin:8px 0 0;font-size:16px;color:#B5C0CF">${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
